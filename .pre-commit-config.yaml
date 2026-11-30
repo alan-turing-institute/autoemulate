@@ -5,13 +5,13 @@ repos:
   hooks:
   # Run the linter.
   - id: ruff
-    types_or: [ python, pyi ]
+    types_or: [ python, pyi, jupyter ]
     args: [ --fix ]
-    files: ^autoemulate/|^tests/|^benchmarks/
+    files: ^autoemulate/|^tests/|^benchmarks/|^docs/
   # Run the formatter.
   - id: ruff-format
-    types_or: [ python, pyi ]
-    files: ^autoemulate/|^tests/|^benchmarks/
+    types_or: [ python, pyi, jupyter ]
+    files: ^autoemulate/|^tests/|^benchmarks/|^docs/
 - repo: https://github.com/RobertCraigie/pyright-python
   rev: v1.1.405
   hooks:

@@ -146,7 +146,16 @@ include = ["autoemulate/*", "tests/*", "benchmarks/*"]
 [tool.ruff]
 src = ["autoemulate/"]
 line-length = 88
-include = ["autoemulate/**/*.py", "tests/**/*.py", "benchmarks/**/*.py"]
+include = [
+    "autoemulate/**/*.py",
+    "tests/**/*.py",
+    "benchmarks/**/*.py",
+    # Notebooks, limited to docs and benchmarks per the review on #842.
+    # Deliberately NOT autoemulate/experimental/ or case_studies/, which hold six
+    # further notebooks that are working material rather than published docs.
+    "docs/**/*.ipynb",
+    "benchmarks/**/*.ipynb",
+]
 target-version = "py310"
 
 [tool.ruff.format]
@@ -199,3 +208,14 @@ convention = "numpy"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*.py" = ["D"]
+# Same reasoning as the line above, applied to notebooks. A tutorial notebook is
+# not a public API and it is not a module:
+#   D    docstring conventions. The explanation of a teaching cell is the markdown
+#        above it, so a docstring on a demo function adds ceremony to the thing the
+#        reader is meant to be reading.
+#   E402 module-import-not-at-top-of-file. Importing beside the code that first
+#        needs it is the point of a notebook, not a defect.
+# Everything else stays on, so F401 unused-import and B006 mutable-argument-default
+# are fixed rather than muted.
+"docs/**/*.ipynb" = ["D", "E402"]
+"benchmarks/**/*.ipynb" = ["D", "E402"]
