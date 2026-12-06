@@ -411,7 +411,7 @@ class IntervalExcursionSetCalibration(TorchDeviceMixin, BayesianMixin):
             Number of random-walk Metropolis steps per rejuvenation. Defaults to 2.
         rw_step: float
             Standard deviation of the random-walk proposal in whitened space.
-            Defaults to 0.
+            Defaults to 0.3.
         seed: int | None
             Random seed for reproducibility. Defaults to None.
         uniform_prior: bool

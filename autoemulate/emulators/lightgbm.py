@@ -52,9 +52,9 @@ class LightGBM(DeterministicEmulator):
         y: TensorLike | None
             Target values. If None, the model will be fitted later. Defaults to None.
         standardize_x: bool
-            Whether to standardize input features. Defaults to None.
+            Whether to standardize input features. Defaults to False.
         standardize_y: bool
-            Whether to standardize target values. Defaults to None.
+            Whether to standardize target values. Defaults to False.
         boosting_type: str
             Type of boosting to use. Options are "gbdt", "dart", "goss", "rf". Defaults
             to "gbdt".
