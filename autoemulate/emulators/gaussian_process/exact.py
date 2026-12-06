@@ -93,7 +93,8 @@ class GaussianProcess(GaussianProcessEmulator, gpytorch.models.ExactGP):
         mean_module_fn: MeanModuleFn
             Function to create the mean module. Defaults to `constant_mean`.
         covar_module_fn: CovarModuleFn
-            Function to create the covariance module. Defaults to `rbf`.
+            Function to create the covariance module. Defaults to
+            `rbf_plus_constant`.
         fixed_mean_params: bool
             If True, the mean module parameters will not be updated during training.
             Defaults to False.
@@ -388,7 +389,8 @@ class GaussianProcessCorrelated(GaussianProcess):
         mean_module_fn: MeanModuleFn
             Function to create the mean module. Defaults to `constant_mean`.
         covar_module_fn: CovarModuleFn
-            Function to create the covariance module. Defaults to `rbf`.
+            Function to create the covariance module. Defaults to
+            `rbf_plus_constant`.
         fixed_mean_params: bool
             If True, the mean module parameters will not be updated during training.
             Defaults to False.
