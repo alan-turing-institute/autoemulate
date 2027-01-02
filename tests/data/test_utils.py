@@ -78,6 +78,26 @@ class TestConversionMixin:
         assert torch.equal(x_tensor, torch.tensor([[1.0, 2.0], [3.0, 4.0]]))
         assert torch.equal(y_tensor, torch.tensor([[1.0], [2.0]]))
 
+    def test_convert_to_tensors_nested_subset(self):
+        """
+        Test that a Subset of a Subset selects rows of the inner Subset, not of the
+        underlying TensorDataset, e.g. for a random_split of a random_split.
+        """
+        x = torch.arange(10.0).reshape(10, 1)
+        y = 10 * torch.arange(10.0)
+        dataset = TensorDataset(x, y)
+        inner = Subset(dataset, [5, 6, 7, 8])
+        outer = Subset(inner, [3, 0])
+        x_tensor, y_tensor = self.mixin._convert_to_tensors(outer)
+
+        assert torch.equal(x_tensor, torch.tensor([[8.0], [5.0]]))
+        assert torch.equal(y_tensor, torch.tensor([[80.0], [50.0]]))
+
+        # Three levels deep
+        nested = Subset(Subset(Subset(dataset, [9, 8, 7, 6, 5]), [4, 3, 2]), [2, 0])
+        x_tensor, _ = self.mixin._convert_to_tensors(nested)
+        assert torch.equal(x_tensor, torch.tensor([[7.0], [5.0]]))
+
     def test_convert_to_tensors_invalid(self):
         """
         Test invalid input to _convert_to_tensors.

@@ -74,11 +74,15 @@ class ConversionMixin:
         # Handle Subset of TensorDataset
         if isinstance(dataset, Subset):
             ds = dataset
+            # Map the outer indices through every Subset level down to the
+            # wrapped dataset, since each level indexes into the one below it
+            indices = list(dataset.indices)
             while isinstance(ds, Subset):
+                if ds is not dataset:
+                    indices = [ds.indices[i] for i in indices]
                 ds = ds.dataset
             if isinstance(ds, TensorDataset):
                 tensors = ds.tensors
-                indices = dataset.indices
 
                 # Use indexing to get subset tensors
                 subset_tensors = tuple(tensor[indices] for tensor in tensors)
